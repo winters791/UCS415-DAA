@@ -1,27 +1,22 @@
 #include <iostream>
 using namespace std;
 
-int maxSubarraySum(int arr[], int n)
+int maxSum(int arr[], int size)
 {
-    int current_sum = arr[0];
-    int max_sum = arr[0];
-
-    for (int i = 1; i < n; i++)
+    int maxsum = arr[0];
+    int currsum = 0;
+    for(int i=0;i<size;i++)
     {
-        current_sum = max(arr[i], current_sum + arr[i]);
-        max_sum = max(max_sum, current_sum);
+        if (currsum < 0)
+            currsum = 0;
+        currsum += arr[i];
+        maxsum = max(currsum,maxsum);
     }
-
-    return max_sum;
+    return maxsum;
 }
-
 int main()
 {
-    int arr[] = {-2, -5, 6, -2, -3, 1, 5, -6};
-    int n = 8;
-
-    cout << "Maximum subarray sum = "
-         << maxSubarraySum(arr, n);
-
-    return 0;
+    int arr[8] = {-2, -5, 6, -2, -3, 1, 5, -6};
+    int size = sizeof(arr)/sizeof(arr[0]);
+    cout<<maxSum(arr,size);
 }
