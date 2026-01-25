@@ -38,8 +38,8 @@ int minArea(Rectangle R, int N)
  
 int main()
 {
-    Rectangle r1{4,5};
-    int n = 20;
+    Rectangle r1{2,7};
+    int n = 18;
 
     cout<<minArea(r1,n)<<endl;;
 
